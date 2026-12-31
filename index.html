@@ -19,6 +19,10 @@
       position: relative;
       padding: 20px;
       box-sizing: border-box;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 0.5s ease;
     }
     .container {
       background: rgba(0, 0, 0, 0.6);
@@ -77,14 +81,15 @@
       pointer-events: none;
       z-index: 0;
     }
-    footer {
-      color: #fffacd;
-      text-align: center;
-      margin-top: 20px; /* większy odstęp od przycisku */
-      font-style: italic;
-      font-weight: 500;
+    #visitorCounter {
+      color: #ffd700;
+      font-size: 0.9em;
       user-select: none;
       z-index: 10;
+      margin-top: 8px;
+    }
+    #fileInput {
+      display: none;
     }
   </style>
 </head>
@@ -95,7 +100,9 @@
     Ich wünsche Ihnen viele schöne Momente im Kreise von Familie und Freunden.</p>
     <p>Prost! 🎉🥂</p>
     <button id="toggleFireworks">Feuerwerk einschalten</button>
-    <footer>Familie Tyrała</footer>
+    <button id="changeBackground">Hintergrund ändern</button>
+    <input type="file" id="fileInput" accept="image/*" />
+    <div id="visitorCounter"></div>
   </div>
 
   <canvas id="fireworksCanvas"></canvas>
@@ -119,7 +126,9 @@
 
     const canvas = document.getElementById('fireworksCanvas');
     const ctx = canvas.getContext('2d');
-    const button = document.getElementById('toggleFireworks');
+    const toggleButton = document.getElementById('toggleFireworks');
+    const changeBgButton = document.getElementById('changeBackground');
+    const fileInput = document.getElementById('fileInput');
     let fireworksOn = false;
     let fireworkInterval;
 
@@ -168,7 +177,7 @@
       animateParticles();
     }
 
-    button.addEventListener('click', () => {
+    toggleButton.addEventListener('click', () => {
       fireworksOn = !fireworksOn;
       if (fireworksOn) {
         fireworkInterval = setInterval(() => {
@@ -176,18 +185,47 @@
           const y = Math.random() * canvas.height / 2;
           drawFirework(x, y);
         }, 1000);
-        button.textContent = 'Feuerwerk ausschalten';
+        toggleButton.textContent = 'Feuerwerk ausschalten';
       } else {
         clearInterval(fireworkInterval);
-        button.textContent = 'Feuerwerk einschalten';
+        toggleButton.textContent = 'Feuerwerk einschalten';
         ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
+    });
+
+    // Obsługa zmiany tła
+    changeBgButton.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.body.style.backgroundImage = `url('${e.target.result}')`;
+      };
+      reader.readAsDataURL(file);
     });
 
     window.addEventListener('resize', () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
     });
+
+    // Licznik odwiedzin wykorzystujący localStorage
+    function updateVisitorCounter() {
+      const counterDiv = document.getElementById('visitorCounter');
+      let visits = localStorage.getItem('visitCount');
+      if (!visits) {
+        visits = 0;
+      }
+      visits = parseInt(visits) + 1;
+      localStorage.setItem('visitCount', visits);
+      counterDiv.textContent = `Besuche: ${visits}`;
+    }
+
+    updateVisitorCounter();
   </script>
 </body>
 </html>
