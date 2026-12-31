@@ -2,264 +2,155 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Neujahrswünsche und Feuerwerk</title>
+  <title>Login für Neujahrsseite</title>
   <style>
     body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: #000;
       color: #fffacd;
-      position: relative;
-      padding-top: 60px; /* miejsce na menu */
-      box-sizing: border-box;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      transition: background-image 0.5s ease;
-      min-height: 100vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    /* Pasek zakładek */
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      background: rgba(0,0,0,0.8);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      height: 100vh;
       display: flex;
       justify-content: center;
-      box-shadow: 0 2px 10px rgba(255, 255, 255, 0.2);
-      z-index: 1000;
-      padding: 10px 0;
-      user-select: none;
-    }
-    nav a {
-      color: #fffacd;
-      text-decoration: none;
-      margin: 0 15px;
-      font-weight: bold;
-      padding: 8px 15px;
-      border-radius: 12px;
-      transition: background-color 0.3s, color 0.3s;
-    }
-    nav a:hover {
-      background-color: #ffd700;
-      color: #000;
-    }
-    .container {
-      background: rgba(0, 0, 0, 0.6);
-      padding: 40px 50px;
-      border-radius: 15px;
-      box-shadow: 0 0 30px #fffacd;
-      max-width: 600px;
-      z-index: 10;
-      position: relative;
-      text-align: center;
-      display: flex;
+      align-items: center;
+      margin: 0;
       flex-direction: column;
-      margin-bottom: 20px;
-      width: 95%;
-      max-width: 700px;
+      padding: 20px;
     }
-    h1 {
-      font-size: 2.8em;
-      margin-bottom: 20px;
-      user-select: none;
+    .login-box {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 30px #ffd700;
+      text-align: center;
+      width: 320px;
     }
-    p {
-      font-size: 1.4em;
-      line-height: 1.6;
-      margin-bottom: 30px;
-      text-shadow: 0 0 8px #fffacd;
-      font-style: italic;
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: none;
+      font-size: 1.1em;
+      box-sizing: border-box;
     }
     button {
-      background-color: #fffacd;
+      width: 100%;
+      padding: 10px;
       border: none;
-      padding: 12px 24px;
-      font-size: 1.1em;
-      border-radius: 25px;
-      cursor: pointer;
-      box-shadow: 0 0 12px #fffacd;
-      transition: background-color 0.3s, color 0.3s;
-      color: #333;
-      font-weight: bold;
-      margin-bottom: 10px;
-      width: 200px;
-      align-self: center;
-    }
-    button:hover {
+      border-radius: 8px;
       background-color: #ffd700;
       color: #000;
-      box-shadow: 0 0 20px #ffd700;
+      font-weight: bold;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: background-color 0.3s;
     }
-    canvas {
-      position: fixed;
-      top: 60px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      height: calc(100% - 60px);
-      pointer-events: none;
-      z-index: 0;
+    button:hover {
+      background-color: #ffb700;
     }
-    #visitorCounter {
+    .error {
+      color: #ff6347;
+      margin-top: 10px;
+      font-weight: bold;
+      height: 1.5em;
+    }
+    .info {
       color: #ffd700;
+      margin-top: 10px;
+      font-weight: normal;
       font-size: 0.9em;
-      user-select: none;
-      margin-top: 8px;
-      text-align: center;
+      height: 1.5em;
     }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html">Startseite</a>
-    <a href="strona1.html">Seite 1</a>
-    <a href="strona2.html">Seite 2</a>
-    <a href="strona3.html">Seite 3</a>
-    <a href="strona4.html">Seite 4</a>
-    <a href="strona5.html">Seite 5</a>
-  </nav>
-
-  <div class="container">
-    <h1 id="colorfulTitle">Frohes Neues Jahr 2027!</h1>
-     <p>Möge das neue Jahr Ihnen Gesundheit, Glück und Erfüllung all Ihrer Wünsche bringen.<br />
-    Ich wünsche Ihnen viele schöne Momente im Kreise von Familie und Freunden.</p>
-     <p>Möge das neue Jahr Ihnen Gesundheit, Glück und Erfüllung all Ihrer Wünsche bringen.<br />
-    Ich wünsche Ihnen viele schöne Momente im Kreise von Familie und Freunden.</p>
-    <p>Möge das neue Jahr Ihnen Gesundheit, Glück und Erfüllung all Ihrer Wünsche bringen.<br />
-    Ich wünsche Ihnen viele schöne Momente im Kreise von Familie und Freunden.</p>
-    <p>Prost! 🎉🥂</p>
-    <button id="toggleFireworks">Feuerwerk einschalten</button>
-    <button id="changeBackground">Hintergrund ändern</button>
-    <input type="file" id="fileInput" accept="image/*" style="display:none" />
-    <div id="visitorCounter"></div>
+  <div class="login-box" id="loginBox">
+    <h2>Bitte Passwort eingeben</h2>
+    <input type="password" id="passwordInput" placeholder="Passwort" />
+    <button id="loginBtn">Login</button>
+    <div class="error" id="errorMsg"></div>
+    <div class="info" id="infoMsg"></div>
   </div>
 
-  <canvas id="fireworksCanvas"></canvas>
-
   <script>
-    const confettiColors = ['#ffd700', '#ff4500', '#1e90ff', '#32cd32', '#ff69b4', '#ffa500'];
+    const passwordMap = {
+      'passwort1': 'strona1.html',
+      'passwort2': 'strona2.html',
+      'passwort3': 'strona3.html',
+      'passwort4': 'strona4.html',
+      'passwort5': 'strona5.html',
+    };
 
-    function colorfulText(elementId) {
-      const element = document.getElementById(elementId);
-      const text = element.textContent;
-      element.innerHTML = '';
-      for (let char of text) {
-        const span = document.createElement('span');
-        span.textContent = char;
-        span.style.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
-        element.appendChild(span);
-      }
+    const passwordInput = document.getElementById('passwordInput');
+    const loginBtn = document.getElementById('loginBtn');
+    const errorMsg = document.getElementById('errorMsg');
+    const infoMsg = document.getElementById('infoMsg');
+
+    const maxAttempts = 3;
+    const blockDuration = 60 * 1000; // 1 minuta
+    let attempts = parseInt(localStorage.getItem('loginAttempts')) || 0;
+    let blockTime = parseInt(localStorage.getItem('blockTime')) || 0;
+    const now = Date.now();
+
+    function redirect(path) {
+      window.location.href = path;
     }
 
-    colorfulText('colorfulTitle');
+    const savedPassword = localStorage.getItem('loggedPassword');
+    if(savedPassword && passwordMap.hasOwnProperty(savedPassword)) {
+      redirect(passwordMap[savedPassword]);
+    }
 
-    const canvas = document.getElementById('fireworksCanvas');
-    const ctx = canvas.getContext('2d');
-    const toggleButton = document.getElementById('toggleFireworks');
-    const changeBgButton = document.getElementById('changeBackground');
-    const fileInput = document.getElementById('fileInput');
-    let fireworksOn = false;
-    let fireworkInterval;
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight - 60;
-
-    function drawFirework(x, y) {
-      const particles = [];
-      const particleCount = 100;
-      const gravity = 0.05;
-
-      for (let i = 0; i < particleCount; i++) {
-        particles.push({
-          x: x,
-          y: y,
-          speed: Math.random() * 6 + 2,
-          angle: Math.random() * Math.PI * 2,
-          radius: Math.random() * 3 + 1,
-          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-          alpha: 1,
-          decay: Math.random() * 0.03 + 0.015
-        });
+    function checkBlock() {
+      if(blockTime && now < blockTime) {
+        const remaining = Math.ceil((blockTime - now) / 1000);
+        errorMsg.textContent = `Zu viele Fehlversuche. Bitte warten Sie ${remaining} Sekunden.`;
+        loginBtn.disabled = true;
+        passwordInput.disabled = true;
+        setTimeout(() => {
+          errorMsg.textContent = '';
+          loginBtn.disabled = false;
+          passwordInput.disabled = false;
+          localStorage.removeItem('loginAttempts');
+          localStorage.removeItem('blockTime');
+          attempts = 0;
+        }, blockTime - now);
+        return true;
       }
+      return false;
+    }
 
-      function animateParticles() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach((particle, index) => {
-          particle.x += Math.cos(particle.angle) * particle.speed;
-          particle.y += Math.sin(particle.angle) * particle.speed + gravity;
-          particle.alpha -= particle.decay;
-          ctx.beginPath();
-          ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-          ctx.fillStyle = particle.color;
-          ctx.globalAlpha = particle.alpha;
-          ctx.fill();
-          ctx.closePath();
-          if (particle.alpha <= 0) {
-            particles.splice(index, 1);
-          }
-        });
-        if (particles.length > 0) {
-          requestAnimationFrame(animateParticles);
+    if(checkBlock()) {
+      // blokada aktywna
+    }
+
+    loginBtn.addEventListener('click', () => {
+      if(checkBlock()) return;
+
+      const entered = passwordInput.value.trim();
+      if(passwordMap.hasOwnProperty(entered)) {
+        localStorage.setItem('loggedPassword', entered);
+        localStorage.removeItem('loginAttempts');
+        localStorage.removeItem('blockTime');
+        redirect(passwordMap[entered]);
+      } else {
+        attempts++;
+        localStorage.setItem('loginAttempts', attempts);
+        errorMsg.textContent = 'Falsches Passwort. Bitte erneut versuchen.';
+        if(attempts >= maxAttempts) {
+          const blockUntil = Date.now() + blockDuration;
+          localStorage.setItem('blockTime', blockUntil);
+          checkBlock();
         }
       }
+    });
 
-      animateParticles();
-    }
-
-    toggleButton.addEventListener('click', () => {
-      fireworksOn = !fireworksOn;
-      if (fireworksOn) {
-        fireworkInterval = setInterval(() => {
-          const x = Math.random() * canvas.width;
-          const y = Math.random() * canvas.height / 2;
-          drawFirework(x, y);
-        }, 1000);
-        toggleButton.textContent = 'Feuerwerk ausschalten';
-      } else {
-        clearInterval(fireworkInterval);
-        toggleButton.textContent = 'Feuerwerk einschalten';
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    passwordInput.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') {
+        loginBtn.click();
       }
     });
-
-    changeBgButton.addEventListener('click', () => {
-      fileInput.click();
-    });
-
-    fileInput.addEventListener('change', (event) => {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        document.body.style.backgroundImage = `url('${e.target.result}')`;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    window.addEventListener('resize', () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight - 60;
-    });
-
-    function updateVisitorCounter() {
-      const counterDiv = document.getElementById('visitorCounter');
-      let visits = localStorage.getItem('visitCount');
-      if (!visits) {
-        visits = 0;
-      }
-      visits = parseInt(visits) + 1;
-      localStorage.setItem('visitCount', visits);
-      counterDiv.textContent = `Besuche: ${visits}`;
-    }
-
-    updateVisitorCounter();
   </script>
 </body>
 </html>
