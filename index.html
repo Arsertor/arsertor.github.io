@@ -1,76 +1,51 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Życzenia Sylwestrowo-Noworoczne</title>
+  <title>Neujahrswünsche und Feuerwerk</title>
   <style>
     body {
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       height: 100vh;
-      text-align: center;
       overflow: hidden;
-      background: linear-gradient(270deg, #ff4e50, #f9d423, #24c6dc, #514a9d);
-      background-size: 800% 800%;
-      animation: GradientShift 15s ease infinite;
+      background-color: #000;
       color: #fffacd;
       position: relative;
       padding: 20px;
-    }
-    @keyframes GradientShift {
-      0% {
-        background-position: 0% 50%;
-      }
-      50% {
-        background-position: 100% 50%;
-      }
-      100% {
-        background-position: 0% 50%;
-      }
+      box-sizing: border-box;
     }
     .container {
       background: rgba(0, 0, 0, 0.6);
       padding: 40px 50px;
       border-radius: 15px;
       box-shadow: 0 0 30px #fffacd;
-      max-width: 500px;
+      max-width: 600px;
       z-index: 10;
       position: relative;
+      text-align: center;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
     h1 {
       font-size: 2.8em;
       margin-bottom: 20px;
-      text-shadow: 0 0 15px #fffacd;
+      user-select: none;
     }
     p {
       font-size: 1.4em;
       line-height: 1.6;
       margin-bottom: 30px;
       text-shadow: 0 0 8px #fffacd;
-    }
-    .firework {
-      position: absolute;
-      width: 15px;
-      height: 15px;
-      background: radial-gradient(circle, #ffd700 40%, transparent 70%);
-      border-radius: 50%;
-      animation: sparkle 1.5s infinite;
-      filter: drop-shadow(0 0 6px #ffd700);
-      pointer-events: none;
-    }
-    @keyframes sparkle {
-      0%, 100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.4;
-        transform: scale(1.5);
-      }
+      flex-grow: 1;
+      font-style: italic;
     }
     button {
       background-color: #fffacd;
@@ -83,6 +58,7 @@
       transition: background-color 0.3s, color 0.3s;
       color: #333;
       font-weight: bold;
+      margin-bottom: 10px;
     }
     button:hover {
       background-color: #ffd700;
@@ -92,43 +68,125 @@
     button:focus {
       outline: none;
     }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    footer {
+      color: #fffacd;
+      text-align: center;
+      margin-top: 20px; /* większy odstęp od przycisku */
+      font-style: italic;
+      font-weight: 500;
+      user-select: none;
+      z-index: 10;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Szczęśliwego Nowego Roku 2027!</h1>
-    <p>Niech ten Nowy Rok przyniesie Ci zdrowie, szczęście i spełnienie wszystkich marzeń.<br />
-    Życzę Ci wielu pięknych chwil spędzonych z rodziną i przyjaciółmi.</p>
-    <p>Cheers! 🎉🥂</p>
-    <button id="toggleFireworks">Włącz fajerwerki</button>
+    <h1 id="colorfulTitle">Frohes Neues Jahr 2027!</h1>
+    <p>Möge das neue Jahr Ihnen Gesundheit, Glück und Erfüllung all Ihrer Wünsche bringen.<br />
+    Ich wünsche Ihnen viele schöne Momente im Kreise von Familie und Freunden.</p>
+    <p>Prost! 🎉🥂</p>
+    <button id="toggleFireworks">Feuerwerk einschalten</button>
+    <footer>Familie Tyrała</footer>
   </div>
 
+  <canvas id="fireworksCanvas"></canvas>
+
   <script>
+    const confettiColors = ['#ffd700', '#ff4500', '#1e90ff', '#32cd32', '#ff69b4', '#ffa500'];
+
+    function colorfulText(elementId) {
+      const element = document.getElementById(elementId);
+      const text = element.textContent;
+      element.innerHTML = '';
+      for (let char of text) {
+        const span = document.createElement('span');
+        span.textContent = char;
+        span.style.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        element.appendChild(span);
+      }
+    }
+
+    colorfulText('colorfulTitle');
+
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    const button = document.getElementById('toggleFireworks');
     let fireworksOn = false;
     let fireworkInterval;
 
-    function createFirework() {
-      const firework = document.createElement('div');
-      firework.classList.add('firework');
-      firework.style.top = Math.random() * window.innerHeight + 'px';
-      firework.style.left = Math.random() * window.innerWidth + 'px';
-      firework.style.animationDuration = (1 + Math.random()) + 's';
-      document.body.appendChild(firework);
-      setTimeout(() => {
-        firework.remove();
-      }, 1500);
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    function drawFirework(x, y) {
+      const particles = [];
+      const particleCount = 100;
+      const gravity = 0.05;
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: x,
+          y: y,
+          speed: Math.random() * 6 + 2,
+          angle: Math.random() * Math.PI * 2,
+          radius: Math.random() * 3 + 1,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+          alpha: 1,
+          decay: Math.random() * 0.03 + 0.015
+        });
+      }
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((particle, index) => {
+          particle.x += Math.cos(particle.angle) * particle.speed;
+          particle.y += Math.sin(particle.angle) * particle.speed + gravity;
+          particle.alpha -= particle.decay;
+          ctx.beginPath();
+          ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+          ctx.fillStyle = particle.color;
+          ctx.globalAlpha = particle.alpha;
+          ctx.fill();
+          ctx.closePath();
+          if (particle.alpha <= 0) {
+            particles.splice(index, 1);
+          }
+        });
+        if (particles.length > 0) {
+          requestAnimationFrame(animateParticles);
+        }
+      }
+
+      animateParticles();
     }
 
-    const button = document.getElementById('toggleFireworks');
     button.addEventListener('click', () => {
       fireworksOn = !fireworksOn;
       if (fireworksOn) {
-        fireworkInterval = setInterval(createFirework, 300);
-        button.textContent = 'Wyłącz fajerwerki';
+        fireworkInterval = setInterval(() => {
+          const x = Math.random() * canvas.width;
+          const y = Math.random() * canvas.height / 2;
+          drawFirework(x, y);
+        }, 1000);
+        button.textContent = 'Feuerwerk ausschalten';
       } else {
         clearInterval(fireworkInterval);
-        button.textContent = 'Włącz fajerwerki';
+        button.textContent = 'Feuerwerk einschalten';
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
       }
+    });
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     });
   </script>
 </body>
