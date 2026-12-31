@@ -1,12 +1,135 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arsertor – Moja strona</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Życzenia Sylwestrowo-Noworoczne</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden;
+      background: linear-gradient(270deg, #ff4e50, #f9d423, #24c6dc, #514a9d);
+      background-size: 800% 800%;
+      animation: GradientShift 15s ease infinite;
+      color: #fffacd;
+      position: relative;
+      padding: 20px;
+    }
+    @keyframes GradientShift {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px 50px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px #fffacd;
+      max-width: 500px;
+      z-index: 10;
+      position: relative;
+    }
+    h1 {
+      font-size: 2.8em;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px #fffacd;
+    }
+    p {
+      font-size: 1.4em;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      text-shadow: 0 0 8px #fffacd;
+    }
+    .firework {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, #ffd700 40%, transparent 70%);
+      border-radius: 50%;
+      animation: sparkle 1.5s infinite;
+      filter: drop-shadow(0 0 6px #ffd700);
+      pointer-events: none;
+    }
+    @keyframes sparkle {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.4;
+        transform: scale(1.5);
+      }
+    }
+    button {
+      background-color: #fffacd;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1.1em;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 0 12px #fffacd;
+      transition: background-color 0.3s, color 0.3s;
+      color: #333;
+      font-weight: bold;
+    }
+    button:hover {
+      background-color: #ffd700;
+      color: #000;
+      box-shadow: 0 0 20px #ffd700;
+    }
+    button:focus {
+      outline: none;
+    }
+  </style>
 </head>
 <body>
-<h1>Witamy na mojej stronie!</h1>
-<p>To jest moja prywatna strona internetowa.</p>
+  <div class="container">
+    <h1>Szczęśliwego Nowego Roku 2027!</h1>
+    <p>Niech ten Nowy Rok przyniesie Ci zdrowie, szczęście i spełnienie wszystkich marzeń.<br />
+    Życzę Ci wielu pięknych chwil spędzonych z rodziną i przyjaciółmi.</p>
+    <p>Cheers! 🎉🥂</p>
+    <button id="toggleFireworks">Włącz fajerwerki</button>
+  </div>
+
+  <script>
+    let fireworksOn = false;
+    let fireworkInterval;
+
+    function createFirework() {
+      const firework = document.createElement('div');
+      firework.classList.add('firework');
+      firework.style.top = Math.random() * window.innerHeight + 'px';
+      firework.style.left = Math.random() * window.innerWidth + 'px';
+      firework.style.animationDuration = (1 + Math.random()) + 's';
+      document.body.appendChild(firework);
+      setTimeout(() => {
+        firework.remove();
+      }, 1500);
+    }
+
+    const button = document.getElementById('toggleFireworks');
+    button.addEventListener('click', () => {
+      fireworksOn = !fireworksOn;
+      if (fireworksOn) {
+        fireworkInterval = setInterval(createFirework, 300);
+        button.textContent = 'Wyłącz fajerwerki';
+      } else {
+        clearInterval(fireworkInterval);
+        button.textContent = 'Włącz fajerwerki';
+      }
+    });
+  </script>
 </body>
 </html>
