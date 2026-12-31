@@ -52,6 +52,7 @@
       text-align: center;
       margin: 20px 0;
       width: 95%;
+      position: relative;
     }
     h1 {
       font-size: 2.5em;
@@ -76,6 +77,20 @@
       text-align: center;
       margin-bottom: 30px;
     }
+    #logoutBtn {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 1100;
+      background: #ffd700;
+      color: #000;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      user-select: none;
+    }
   </style>
 </head>
 <body>
@@ -88,6 +103,8 @@
     <a href="strona5.html">Seite 5</a>
   </nav>
 
+  <button id="logoutBtn">Logout</button>
+
   <div class="container">
     <h1>Seite 1 - Snake mit Bomben</h1>
     <p>Steuere die Schlange mit den Pfeiltasten. Sammle rote Früchte, vermeide Bomben!</p>
@@ -97,6 +114,12 @@
   </div>
 
   <script>
+    // Logout obsługa
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      localStorage.removeItem('loggedPassword');
+      window.location.href = 'index.html';
+    });
+
     const canvasSnake = document.getElementById('snakeGame');
     const ctxSnake = canvasSnake.getContext('2d');
     const scoreDisplay = document.getElementById('snakeScore');
@@ -122,9 +145,9 @@
     }
 
     function drawBomb(x, y) {
-      ctxSnake.fillStyle = '#8b0000'; // ciemnoczerwony
+      ctxSnake.fillStyle = '#8b0000';
       ctxSnake.fillRect(x * gridSize, y * gridSize, gridSize - 2, gridSize - 2);
-      ctxSnake.strokeStyle = '#300000'; // obrzeże
+      ctxSnake.strokeStyle = '#300000';
       ctxSnake.lineWidth = 2;
       ctxSnake.strokeRect(x * gridSize, y * gridSize, gridSize - 2, gridSize - 2);
     }
@@ -142,7 +165,6 @@
       const bombList = [];
       while (bombList.length < count) {
         let pos = randomPosition();
-        // bomb nie na wężu, nie na owocu
         if (!snake.some(p => p.x === pos.x && p.y === pos.y) &&
             !(pos.x === fruit.x && pos.y === fruit.y) &&
             !bombList.some(b => b.x === pos.x && b.y === pos.y)) {
@@ -158,13 +180,11 @@
         y: (snake[0].y + velocity.y + tileCount) % tileCount
       };
 
-      // kolizja z samym sobą
       if(snake.some(part => part.x === head.x && part.y === head.y)) {
         resetGame();
         return;
       }
 
-      // kolizja z bombami
       if(bombs.some(b => b.x === head.x && b.y === head.y)) {
         resetGame();
         return;
@@ -172,29 +192,24 @@
 
       snake.unshift(head);
 
-      // zebranie owocu
       if(head.x === fruit.x && head.y === fruit.y) {
         score++;
         scoreDisplay.textContent = 'Punkte: ' + score;
         fruit = randomPosition();
-        bombs = generateBombs(5); // odśwież bomby przy każdym owocu
+        bombs = generateBombs(5);
       } else {
         snake.pop();
       }
 
-      // rysuj planszę
       ctxSnake.fillStyle = '#111';
       ctxSnake.fillRect(0, 0, canvasSnake.width, canvasSnake.height);
 
-      // rysuj owoc
       drawTile(fruit.x, fruit.y, '#ff6347');
 
-      // rysuj bomby
       for(let bomb of bombs) {
         drawBomb(bomb.x, bomb.y);
       }
 
-      // rysuj węża
       for(let part of snake) {
         drawTile(part.x, part.y, '#00ffcc');
       }
