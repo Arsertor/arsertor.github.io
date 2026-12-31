@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Seite 1 - Snake Spiel</title>
+  <title>Seite 1 - Snake mit Bomben</title>
   <style>
     body {
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       background-color: #000;
       color: #fffacd;
-      padding-top: 60px; /* miejsce na menu */
+      padding-top: 60px;
       box-sizing: border-box;
       min-height: 100vh;
       overflow-y: auto;
@@ -89,8 +89,8 @@
   </nav>
 
   <div class="container">
-    <h1>Seite 1 - Snake Spiel</h1>
-    <p>Steuere die Schlange mit den Pfeiltasten und sammele die roten Früchte, um Punkte zu erzielen.</p>
+    <h1>Seite 1 - Snake mit Bomben</h1>
+    <p>Steuere die Schlange mit den Pfeiltasten. Sammle rote Früchte, vermeide Bomben!</p>
 
     <canvas id="snakeGame" width="400" height="400"></canvas>
     <div id="snakeScore">Punkte: 0</div>
@@ -105,54 +105,96 @@
 
     let snake = [{x: 10, y: 10}];
     let velocity = {x: 0, y: 0};
-    let fruit = {x: Math.floor(Math.random() * tileCount), y: Math.floor(Math.random() * tileCount)};
+    let fruit = randomPosition();
+    let bombs = [];
     let score = 0;
+
+    function randomPosition() {
+      return {
+        x: Math.floor(Math.random() * tileCount),
+        y: Math.floor(Math.random() * tileCount)
+      };
+    }
 
     function drawTile(x, y, color) {
       ctxSnake.fillStyle = color;
       ctxSnake.fillRect(x * gridSize, y * gridSize, gridSize - 2, gridSize - 2);
     }
 
+    function drawBomb(x, y) {
+      ctxSnake.fillStyle = '#8b0000'; // ciemnoczerwony
+      ctxSnake.fillRect(x * gridSize, y * gridSize, gridSize - 2, gridSize - 2);
+      ctxSnake.strokeStyle = '#300000'; // obrzeże
+      ctxSnake.lineWidth = 2;
+      ctxSnake.strokeRect(x * gridSize, y * gridSize, gridSize - 2, gridSize - 2);
+    }
+
     function resetGame() {
       snake = [{x: 10, y: 10}];
       velocity = {x: 0, y: 0};
-      fruit = {x: Math.floor(Math.random() * tileCount), y: Math.floor(Math.random() * tileCount)};
+      fruit = randomPosition();
+      bombs = generateBombs(5);
       score = 0;
       scoreDisplay.textContent = 'Punkte: ' + score;
     }
 
-    function gameLoop() {
-      const head = {x: snake[0].x + velocity.x, y: snake[0].y + velocity.y};
+    function generateBombs(count) {
+      const bombList = [];
+      while (bombList.length < count) {
+        let pos = randomPosition();
+        // bomb nie na wężu, nie na owocu
+        if (!snake.some(p => p.x === pos.x && p.y === pos.y) &&
+            !(pos.x === fruit.x && pos.y === fruit.y) &&
+            !bombList.some(b => b.x === pos.x && b.y === pos.y)) {
+          bombList.push(pos);
+        }
+      }
+      return bombList;
+    }
 
-      if(head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+    function gameLoop() {
+      const head = {
+        x: (snake[0].x + velocity.x + tileCount) % tileCount,
+        y: (snake[0].y + velocity.y + tileCount) % tileCount
+      };
+
+      // kolizja z samym sobą
+      if(snake.some(part => part.x === head.x && part.y === head.y)) {
         resetGame();
         return;
       }
 
-      for(let part of snake) {
-        if(part.x === head.x && part.y === head.y) {
-          resetGame();
-          return;
-        }
+      // kolizja z bombami
+      if(bombs.some(b => b.x === head.x && b.y === head.y)) {
+        resetGame();
+        return;
       }
 
       snake.unshift(head);
 
+      // zebranie owocu
       if(head.x === fruit.x && head.y === fruit.y) {
         score++;
         scoreDisplay.textContent = 'Punkte: ' + score;
-        do {
-          fruit.x = Math.floor(Math.random() * tileCount);
-          fruit.y = Math.floor(Math.random() * tileCount);
-        } while (snake.some(part => part.x === fruit.x && part.y === fruit.y));
+        fruit = randomPosition();
+        bombs = generateBombs(5); // odśwież bomby przy każdym owocu
       } else {
         snake.pop();
       }
 
+      // rysuj planszę
       ctxSnake.fillStyle = '#111';
       ctxSnake.fillRect(0, 0, canvasSnake.width, canvasSnake.height);
 
+      // rysuj owoc
       drawTile(fruit.x, fruit.y, '#ff6347');
+
+      // rysuj bomby
+      for(let bomb of bombs) {
+        drawBomb(bomb.x, bomb.y);
+      }
+
+      // rysuj węża
       for(let part of snake) {
         drawTile(part.x, part.y, '#00ffcc');
       }
