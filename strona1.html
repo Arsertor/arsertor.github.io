@@ -38,6 +38,10 @@
       padding: 8px 15px;
       border-radius: 12px;
       transition: background-color 0.3s, color 0.3s;
+      display: none; /* Ukryte domyślnie */
+    }
+    nav a.visible {
+      display: inline-block; /* Widoczne po klasie */
     }
     nav a:hover {
       background-color: #ffd700;
@@ -94,13 +98,13 @@
   </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html">Startseite</a>
-    <a href="strona1.html">Seite 1</a>
-    <a href="strona2.html">Seite 2</a>
-    <a href="strona3.html">Seite 3</a>
-    <a href="strona4.html">Seite 4</a>
-    <a href="strona5.html">Seite 5</a>
+  <nav id="navMenu">
+    <a href="index.html" id="linkStart">Startseite</a>
+    <a href="strona1.html" id="link1">Seite 1</a>
+    <a href="strona2.html" id="link2">Seite 2</a>
+    <a href="strona3.html" id="link3">Seite 3</a>
+    <a href="strona4.html" id="link4">Seite 4</a>
+    <a href="strona5.html" id="link5">Seite 5</a>
   </nav>
 
   <button id="logoutBtn">Logout</button>
@@ -114,7 +118,28 @@
   </div>
 
   <script>
-    // Logout obsługa
+    // Ukrywanie zakładek poza startem i własną stroną
+    const passwordMap = {
+      'passwort1': 'strona1.html',
+      'passwort2': 'strona2.html',
+      'passwort3': 'strona3.html',
+      'passwort4': 'strona4.html',
+      'passwort5': 'strona5.html',
+    };
+
+    const loggedPassword = localStorage.getItem('loggedPassword');
+    const userPage = passwordMap[loggedPassword];
+
+    // Pokaż Startseite i własną stronę, ukryj resztę
+    document.querySelectorAll('#navMenu a').forEach(link => {
+      if (link.getAttribute('href') === 'index.html' || link.getAttribute('href') === userPage) {
+        link.classList.add('visible');
+      }
+    });
+
+    // Przyciski/logika gry
+
+    // Logout
     document.getElementById('logoutBtn').addEventListener('click', () => {
       localStorage.removeItem('loggedPassword');
       window.location.href = 'index.html';
@@ -231,25 +256,7 @@
 
     resetGame();
     setInterval(gameLoop, 100);
+
   </script>
-  <script>
-    const passwordMap = {
-  'passwort1': 'strona1.html',
-  'passwort2': 'strona2.html',
-  'passwort3': 'strona3.html',
-  'passwort4': 'strona4.html',
-  'passwort5': 'strona5.html',
-};
-const loggedPassword = localStorage.getItem('loggedPassword');
-const userPage = passwordMap[loggedPassword];
-// Ukryj wszystkie linki i pokaż tylko ten właściwy lub start
-document.querySelectorAll('#navMenu a').forEach(link => {
-  if (link.getAttribute('href') === userPage || link.getAttribute('href') === 'index.html') {
-    link.style.display = 'inline-block';
-  } else {
-    link.style.display = 'none';
-  }
-});
-</script>  
 </body>
 </html>
